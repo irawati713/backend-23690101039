@@ -156,10 +156,47 @@ h3 {
 p {
     color: #d1cedd;
 }
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
+
+.gallery {
+  text-align: center;
+  padding: 60px 20px;
+  grid-column: span 3;
+  backdrop-filter: blur(8px);
+}
+
+.gallery h2 {
+  font-size: 26px;
+  color: #00BFFF;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0,191,255,0.6);
+}
+
+.gallery .grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.gallery .tombol-utama {
+  background: rgba(255,255,255,0.1);
+  color: #ffffff;
+  padding: 70px 0;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+  font-size: 18px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.gallery .tombol-utama:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,191,255,0.4);
+  background: rgba(0,123,255,0.4);
 }
 
 .grid-container.item {

@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let index = 0;
     let modeAnimasi = false;
 
-    function ketikJudul() {
+    function ketikJudul(halo,nyariapaaa) {
         if (index < textTitle.length) {
             title.textContent += textTitle.charAt(index);
             index++;
@@ -159,6 +159,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    document.getElementById('btn').addEventListener('click', function() {
+        fetch('/api/info').then(response => response.json()).then(data => {
+            const formatwaktu = new Date(data.waktu).toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('timeDisplay').textContent = formatwaktu;
+    });
+    });
 });
 
-<sulit>bagian yang sulit adalah memahami materi dari video apalagi saya cukup lambat dalam memahami materi jika tidak secara langsung setelah berhasil perasaan saya sangat senang</sulit>
